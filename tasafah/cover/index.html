@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفّح | مكتبة الكتب</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <title>Enjoy Reading</title>
+<meta name="description" content="all the books you looking for free">
+<meta name="keywords" content="reading,كتاب,مجانية,كتب,books,book">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#465A5D">
+<meta property="og:title" conten="تصفح وحمل الكتب مجانًا">
+<meta property="og:site_name" content="تصفّح">
+<meta property="og:description" content="جميع الكتب مجانية">
+<meta property="og:image" content="Black White Minimalist Professional Initial Logo.png"width="200px"height="200px">
+<link rel="icon" type="image/png" href="logo.png"width="200px"height="200px">
+<meta name="apple-touch-fullscreen" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+
+    <style>
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f6f6f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #465A5D;
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 10px;
+        }
+
+        label, select {
+            font-size: 1rem;
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 160px;
+        }
+
+        #books-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .book {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 10px;
+            padding: 20px;
+            width: 220px;
+            text-align: right;
+        }
+
+        .book h3 {
+            color: #465A5D;
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+        }
+
+        .book p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        footer {
+            background-color: #eeeeee;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f4;
+    }
+    #mute-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-weight: bold;
+      background-color: #465A5D;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-primary fixed-top">
+              <div class="container"height="10">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <img class="navbar-toggler-icon"src="logo.png">
+                    <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+  padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+  border-radius: 8px; will-change: transform;">
+   <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+     src="فيديو شركة ناشئة تحديثات الفربق نمط رسوم ثنائية الأبعاد أزرق داكن وأخضر (1).mp4" allowfullscreen="allowfullscreen" allow="fullscreen">
+   </iframe>
+ </div>
+
+                        
+              
+                          <div class="collapse navbar-collapse" id="navbarNav">
+                            
+                            
+                          </div>
+                          <a height="10" href="">
+                             </a>
+                               
+              
+                          
+                                  <span class="navbar-toggler-icon"></span>
+                                         
+                              </button>
+                        
+              
+                          <div class="navbar-collapse collapse justify-content-end"id="navbarCollapse">
+                              <ul class="navbar-nav ml-auto"></ul>
+              
+                          </div>       
+              
+                      </div>    
+              
+              
+                  </nav>
+                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                         <title>Document</title>
+                    
+
+        <p>مكتبة إلكترونية للقرّاء الحقيقيين</p>
+    </header>
+    <body>
+
+        <p>أهلاً بك في مكتبة تصفّح</p>
+      
+        <!-- تشغيل صوت تلقائي -->
+        <audio id="bg-audio" autoplay loop>
+          <source src="videoplayback.MP3" type="audio/mpeg">
+          المتصفح لا يدعم التشغيل التلقائي
+        </audio>
+      
+        <button id="mute-btn">🔇 كتم الصوت</button>
+      
+        <script>
+          const audio = document.getElementById('bg-audio');
+          const btn = document.getElementById('mute-btn');
+      
+          // بعض المتصفحات تمنع autoplay، فنشغل بالصمت مؤقتًا ونفعّله بعد التفاعل
+          document.addEventListener('click', () => {
+            if (audio.paused) {
+              audio.play().catch(() => {});
+            }
+          });
+      
+          btn.addEventListener('click', () => {
+            if (audio.muted) {
+              audio.muted = false;
+              btn.textContent = '🔇 كتم الصوت';
+            } else {
+              audio.muted = true;
+              btn.textContent = '🔊 تشغيل الصوت';
+            }
+          });
+      
+          // إيقاف الصوت إذا ترك الصفحة
+          window.addEventListener("beforeunload", () => {
+            audio.pause();
+          });
+        </script>
+      
+      </body>
+      </html>
+      
+    <section class="filters">
+        <label for="category-select">التصنيف:</label>
+        <select id="category-select">
+            <option value="all">كل التصنيفات</option>
+            <option value="crime">جريمة</option>
+            <option value="mystery">غموض</option>
+            <option value="romance">علم النفس</option>
+            <option value="thriller">إثارة</option>
+        </select>
+
+        <label for="author-select">الكاتب:</label>
+        <select id="author-select">
+            <option value="all">كل الكتّاب</option>
+            <option value="agatha">أغاثا كريستي</option>
+            <option value="arthur">آرثر كونان دويل</option>
+        </select>
+    </section>
+
+    <section id="books-list">
+        <!-- سيتم عرض الكتب هنا -->
+    </section>
+    <section class="suggested-books">
+        <h2>📚 كتب مقترحة</h2>
+        <div class="book-grid">
+          <div class="book-card">
+            <img src="قضية_ستايلز_الغامضة.png" alt="غلاف كتاب 1">
+            <h3>قضية ستايلز الغامضة</h3>
+            <p>أجاثا كريستي</p>
+            <a href="قضية-ستايلز-الغامضة.pdf" class="btn">قراءة</a>
+          </div>
+          <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div>
+          <div class="book-card">
+            <img src="تولستوي.png" alt="غلاف كتاب 3">
+            <h3>تولستوي</h3>
+            <p>ستيفان زفايغ</p>
+            <a href="تولستوي.pdf" class="btn">قراءة</a>
+          </div>
+          <div class="book-card">
+            <img src="diwan-is.png" alt="غلاف كتاب 2">
+            <h3>الديوان الأسبرطي</h3>
+            <p>عبد الوهاب عيساوي</p>
+            <a href="الديوان-الاسبرطي.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="cover/youth.jpg" alt="غلاف كتاب 2">
+            <h3>الشباب</h3>
+            <h4> العمر من منظور التاريخ الثقافي</h4>
+            <p>ربورت بوغ هاريسون</p>
+            <a href="الشباب-العمر-من-منظور-التاريخ-الثقافي.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="دراسة في اللون القرمزي.png" alt="غلاف كتاب 2">
+            <h3>شيرلوك هولمز</h3>
+            <h4>دراسة في اللون القرمزي</h4>
+            <p>كونان دويل</p>
+            <a href="شيرلوك-هولمز-دراسة-في-اللون-القرمزي.html" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div> <div class="book-card">
+            <img src="جحا-والملك.png" alt="غلاف كتاب 2">
+            <h3>جحا والملك</h3>
+            <p>نوادر جحا للأطفال</p>
+            <a href="جحا-والملك.pdf" class="btn">قراءة</a>
+          </div>
+        </div>
+      </section>
+      
+    <footer>
+        &copy; 2025 تصفّح - جميع الحقوق محفوظة
+    </footer>
+
+    <script src="script.js"></script>
+</body>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفّح | مكتبة الكتب</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <meta name="description" content="all the books you looking for free">
+    <meta name="keywords" content="reading,كتاب,مجانية,كتب,books,book">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#465A5D">
+    <meta property="og:title" content="تصفح وحمل الكتب مجانًا">
+    <meta property="og:site_name" content="تصفّح">
+    <meta property="og:description" content="جميع الكتب مجانية">
+    <meta property="og:image" content="logo">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f6f6f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #465A5D;
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 10px;
+        }
+        label, select {
+            font-size: 1rem;
+        }
+        select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 160px;
+        }
+        #books-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .book {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 10px;
+            padding: 20px;
+            width: 220px;
+            text-align: right;
+        }
+        .book h3 {
+            color: #465A5D;
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+        }
+        .book p {
+            margin: 5px 0;
+            color: #555;
+        }
+        footer {
+            background-color: #eeeeee;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 30px;
+        }
+        #mute-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-weight: bold;
+            background-color: #465A5D;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.png" alt="logo" height="150" width="150">
+        <h1>مكتبة الكتب</h1>
+        <p>مكتبة إلكترونية للقرّاء الحقيقيين</p>
+    </header>
+
+    <p style="text-align: center;">أهلاً بك في مكتبة تصفّح</p>
+
+    <audio id="bg-audio" autoplay loop>
+        <source src="videoplayback.MP3" type="audio/mpeg">
+        المتصفح لا يدعم التشغيل التلقائي
+    </audio>
+
+    <div style="text-align: center;">
+        <button id="mute-btn">🔇 كتم الصوت</button>
+    </div>
+
+    <section class="filters">
+        <label for="category-select">التصنيف:</label>
+        <select id="category-select">
+            <option value="all">كل التصنيفات</option>
+            <option value="crime">جريمة</option>
+            <option value="mystery">غموض</option>
+            <option value="romance">علم النفس</option>
+            <option value="thriller">إثارة</option>
+        </select>
+
+        <label for="author-select">الكاتب:</label>
+        <select id="author-select">
+            <option value="all">كل الكتّاب</option>
+            <option value="agatha">أغاثا كريستي</option>
+            <option value="arthur">آرثر كونان دويل</option>
+        </select>
+    </section>
+
+    <p style="text-align: center;">لتحميل الكتاب كامل اضغط الزر وادفع</p>
+    <div style="text-align: center;">
+        <a href="pay_sherlock_fixed.html" target="_blank">
+            <button>ادفع 10 ريال لتحميل الكتاب</button>
+        </a>
+    </div>
+
+    <div id="flipbook">
+        <div><img src="دراسة في اللون القرمزي.png" alt="صفحة 0"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-001.jpg" alt="صفحة 1"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-002.jpg" alt="صفحة 2"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-003.jpg" alt="صفحة 3"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-004.jpg" alt="صفحة 4"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-005.jpg" alt="صفحة 5"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-006.jpg" alt="صفحة 6"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-007.jpg" alt="صفحة 7"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-008.jpg" alt="صفحة 8"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-009.jpg" alt="صفحة 9"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-010.jpg" alt="صفحة 10"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-011.jpg" alt="صفحة 11"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-012.jpg" alt="صفحة 12"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-013.jpg" alt="صفحة 13"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-014.jpg" alt="صفحة 14"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-015.jpg" alt="صفحة 15"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-016.jpg" alt="صفحة 16"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-017.jpg" alt="صفحة 17"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-018.jpg" alt="صفحة 18"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-019.jpg" alt="صفحة 19"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-020.jpg" alt="صفحة 20"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-021.jpg" alt="صفحة 21"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-022.jpg" alt="صفحة 22"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-023.jpg" alt="صفحة 23"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-024.jpg" alt="صفحة 24"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-025.jpg" alt="صفحة 25"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-026.jpg" alt="صفحة 26"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-027.jpg" alt="صفحة 27"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-028.jpg" alt="صفحة 28"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-029.jpg" alt="صفحة 29"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-030.jpg" alt="صفحة 30"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-031.jpg" alt="صفحة 31"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-032.jpg" alt="صفحة 32"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-033.jpg" alt="صفحة 33"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-034.jpg" alt="صفحة 34"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-035.jpg" alt="صفحة 35"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-036.jpg" alt="صفحة 36"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-037.jpg" alt="صفحة 37"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-038.jpg" alt="صفحة 38"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-039.jpg" alt="صفحة 39"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-040.jpg" alt="صفحة 40"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-041.jpg" alt="صفحة 41"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-042.jpg" alt="صفحة 42"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-043.jpg" alt="صفحة 43"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-044.jpg" alt="صفحة 44"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-045.jpg" alt="صفحة 45"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-046.jpg" alt="صفحة 46"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-047.jpg" alt="صفحة 47"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-048.jpg" alt="صفحة 48"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-049.jpg" alt="صفحة 49"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-050.jpg" alt="صفحة 50"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-051.jpg" alt="صفحة 51"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-052.jpg" alt="صفحة 52"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-053.jpg" alt="صفحة 53"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-054.jpg" alt="صفحة 54"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-055.jpg" alt="صفحة 55"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-056.jpg" alt="صفحة 56"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-057.jpg" alt="صفحة 57"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-058.jpg" alt="صفحة 58"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-059.jpg" alt="صفحة 59"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-060.jpg" alt="صفحة 60"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-061.jpg" alt="صفحة 61"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-062.jpg" alt="صفحة 62"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-063.jpg" alt="صفحة 63"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-064.jpg" alt="صفحة 64"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-065.jpg" alt="صفحة 65"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-066.jpg" alt="صفحة 66"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-067.jpg" alt="صفحة 67"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-068.jpg" alt="صفحة 68"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-069.jpg" alt="صفحة 69"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-070.jpg" alt="صفحة 70"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-071.jpg" alt="صفحة 71"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-072.jpg" alt="صفحة 72"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-073.jpg" alt="صفحة 73"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-074.jpg" alt="صفحة 74"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-075.jpg" alt="صفحة 75"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-076.jpg" alt="صفحة 76"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-077.jpg" alt="صفحة 77"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-078.jpg" alt="صفحة 78"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-079.jpg" alt="صفحة 79"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-080.jpg" alt="صفحة 80"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-081.jpg" alt="صفحة 81"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-082.jpg" alt="صفحة 82"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-083.jpg" alt="صفحة 83"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-084.jpg" alt="صفحة 84"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-085.jpg" alt="صفحة 85"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-086.jpg" alt="صفحة 86"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-087.jpg" alt="صفحة 87"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-088.jpg" alt="صفحة 88"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-089.jpg" alt="صفحة 89"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-090.jpg" alt="صفحة 90"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-091.jpg" alt="صفحة 91"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-092.jpg" alt="صفحة 92"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-093.jpg" alt="صفحة 93"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-094.jpg" alt="صفحة 94"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-095.jpg" alt="صفحة 95"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-096.jpg" alt="صفحة 96"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-097.jpg" alt="صفحة 97"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-098.jpg" alt="صفحة 98"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-099.jpg" alt="صفحة 99"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-100.jpg" alt="صفحة 100"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-101.jpg" alt="صفحة 101"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-102.jpg" alt="صفحة 102"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-103.jpg" alt="صفحة 103"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-104.jpg" alt="صفحة 104"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-105.jpg" alt="صفحة 105"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-106.jpg" alt="صفحة 106"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-107.jpg" alt="صفحة 107"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-108.jpg" alt="صفحة 108"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-109.jpg" alt="صفحة 109"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-110.jpg" alt="صفحة 110"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-111.jpg" alt="صفحة 111"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-112.jpg" alt="صفحة 112"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-113.jpg" alt="صفحة 113"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-114.jpg" alt="صفحة 114"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-115.jpg" alt="صفحة 115"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-116.jpg" alt="صفحة 116"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-117.jpg" alt="صفحة 117"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-118.jpg" alt="صفحة 118"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-119.jpg" alt="صفحة 119"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-120.jpg" alt="صفحة 120"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-121.jpg" alt="صفحة 121"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-122.jpg" alt="صفحة 122"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-123.jpg" alt="صفحة 123"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-124.jpg" alt="صفحة 124"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-125.jpg" alt="صفحة 125"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-126.jpg" alt="صفحة 126"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-127.jpg" alt="صفحة 127"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-128.jpg" alt="صفحة 128"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-129.jpg" alt="صفحة 129"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-130.jpg" alt="صفحة 130"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-131.jpg" alt="صفحة 131"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-132.jpg" alt="صفحة 132"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-133.jpg" alt="صفحة 133"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-134.jpg" alt="صفحة 134"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-135.jpg" alt="صفحة 135"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-136.jpg" alt="صفحة 136"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-137.jpg" alt="صفحة 137"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-138.jpg" alt="صفحة 138"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-139.jpg" alt="صفحة 139"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-140.jpg" alt="صفحة 140"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-141.jpg" alt="صفحة 141"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-142.jpg" alt="صفحة 142"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-143.jpg" alt="صفحة 143"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-144.jpg" alt="صفحة 144"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-145.jpg" alt="صفحة 145"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-146.jpg" alt="صفحة 146"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-148.jpg" alt="صفحة 148"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-149.jpg" alt="صفحة 149"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-150.jpg" alt="صفحة 150"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-151.jpg" alt="صفحة 151"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-152.jpg" alt="صفحة 152"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-153.jpg" alt="صفحة 153"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-154.jpg" alt="صفحة 154"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-155.jpg" alt="صفحة 155"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-156.jpg" alt="صفحة 156"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-157.jpg" alt="صفحة 157"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-158.jpg" alt="صفحة 158"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-159.jpg" alt="صفحة 159"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-160.jpg" alt="صفحة 160"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-161.jpg" alt="صفحة 161"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-162.jpg" alt="صفحة 162"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-163.jpg" alt="صفحة 163"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-164.jpg" alt="صفحة 164"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-165.jpg" alt="صفحة 165"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-166.jpg" alt="صفحة 166"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-167.jpg" alt="صفحة 167"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-168.jpg" alt="صفحة 168"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-169.jpg" alt="صفحة 169"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-170.jpg" alt="صفحة 170"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-171.jpg" alt="صفحة 171"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-172.jpg" alt="صفحة 172"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-173.jpg" alt="صفحة 173"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-174.jpg" alt="صفحة 174"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-175.jpg" alt="صفحة 175"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-176.jpg" alt="صفحة 176"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-177.jpg" alt="صفحة 177"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-178.jpg" alt="صفحة 178"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-179.jpg" alt="صفحة 179"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-180.jpg" alt="صفحة 180"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-181.jpg" alt="صفحة 181"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-182.jpg" alt="صفحة 182"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-183.jpg" alt="صفحة 183"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-184.jpg" alt="صفحة 184"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-185.jpg" alt="صفحة 185"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-186.jpg" alt="صفحة 186"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-187.jpg" alt="صفحة 187"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-188.jpg" alt="صفحة 188"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-189.jpg" alt="صفحة 189"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-190.jpg" alt="صفحة 190"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-191.jpg" alt="صفحة 191"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-192.jpg" alt="صفحة 192"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-193.jpg" alt="صفحة 193"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-194.jpg" alt="صفحة 194"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-195.jpg" alt="صفحة 195"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-196.jpg" alt="صفحة 196"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-197.jpg" alt="صفحة 197"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-198.jpg" alt="صفحة 198"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-199.jpg" alt="صفحة 199"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-200.jpg" alt="صفحة 200"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-201.jpg" alt="صفحة 201"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-202.jpg" alt="صفحة 202"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-203.jpg" alt="صفحة 203"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-204.jpg" alt="صفحة 204"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-205.jpg" alt="صفحة 205"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-206.jpg" alt="صفحة 206"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-207.jpg" alt="صفحة 207"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-208.jpg" alt="صفحة 208"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-209.jpg" alt="صفحة 209"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-210.jpg" alt="صفحة 210"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-211.jpg" alt="صفحة 211"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-212.jpg" alt="صفحة 212"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-213.jpg" alt="صفحة 213"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-214.jpg" alt="صفحة 214"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-215.jpg" alt="صفحة 215"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-216.jpg" alt="صفحة 216"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-217.jpg" alt="صفحة 217"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-218.jpg" alt="صفحة 218"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-219.jpg" alt="صفحة 219"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-220.jpg" alt="صفحة 220"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-221.jpg" alt="صفحة 221"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-222.jpg" alt="صفحة 222"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-223.jpg" alt="صفحة 223"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-224.jpg" alt="صفحة 224"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-225.jpg" alt="صفحة 225"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-226.jpg" alt="صفحة 226"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-227.jpg" alt="صفحة 227"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-228.jpg" alt="صفحة 228"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-229.jpg" alt="صفحة 229"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-230.jpg" alt="صفحة 230"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-231.jpg" alt="صفحة 231"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-232.jpg" alt="صفحة 232"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-233.jpg" alt="صفحة 233"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-234.jpg" alt="صفحة 234"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-235.jpg" alt="صفحة 235"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-236.jpg" alt="صفحة 236"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-237.jpg" alt="صفحة 237"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-238.jpg" alt="صفحة 238"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-239.jpg" alt="صفحة 239"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-240.jpg" alt="صفحة 240"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-241.jpg" alt="صفحة 241"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-242.jpg" alt="صفحة 242"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-243.jpg" alt="صفحة 243"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-244.jpg" alt="صفحة 244"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-245.jpg" alt="صفحة 245"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-246.jpg" alt="صفحة 246"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-247.jpg" alt="صفحة 247"></div>
+        <div><img src="books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-248.jpg" alt="صفحة 248"></div>
+    </div>
+
+    <footer>
+        &copy; 2025 مكتبة تصفّح
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4.1.0/turn.min.js"></script>
+    
+        $(document).ready(function(){
+            $("#flipbook").turn({
+                width: 800,
+                height: 600,
+                autoCenter: true
+            });
+        });
+
+        const audio = document.getElementById('bg-audio');
+        const btn = document.getElementById('mute-btn');
+
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            }
+        });
+
+        btn.addEventListener('click', () => {
+            audio.muted = !audio.muted;
+            btn.textContent = audio.muted ? '🔊 تشغيل الصوت' : '🔇 كتم الصوت';
+        });
+
+        window.addEventListener("beforeunload", () => {
+            audio.pause();
+        });
+    </script>
+</body>
+</html>

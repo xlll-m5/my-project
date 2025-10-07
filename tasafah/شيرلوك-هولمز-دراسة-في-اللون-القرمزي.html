@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفّح | مكتبة الكتب</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="description" content="all the books you looking for free">
+    <meta name="keywords" content="reading,كتاب,مجانية,كتب,books,book">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#465A5D">
+    <meta property="og:title" content="تصفح وحمل الكتب مجانًا">
+    <meta property="og:site_name" content="تصفّح">
+    <meta property="og:description" content="جميع الكتب مجانية">
+    <meta property="og:image" content="Black White Minimalist Professional Initial Logo.png">
+    <link rel="icon" type="image/png" href="Black White Minimalist Professional Initial Logo.png">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f6f6f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background-color: #465A5D;
+            color: white;
+            padding: 30px 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        header p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 10px;
+        }
+        label, select {
+            font-size: 1rem;
+        }
+        select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 160px;
+        }
+        .book {
+            width: 800px;
+            height: 500px;
+            margin: 20px auto;
+        }
+        .book .page {
+            background-color: white;
+            border: 1px solid #ccc;
+        }
+        .book .page img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        footer {
+            background-color: #eeeeee;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 30px;
+        }
+        #mute-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-weight: bold;
+            background-color: #465A5D;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+    <script src="jquery-3.7.1.min.js"></script>
+    <script src="js/turn.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <img src="logo.png" alt="logo" height="150" width="150">
+        <h1>مكتبة الكتب</h1>
+        <p>مكتبة إلكترونية للقرّاء الحقيقيين</p>
+    </header>
+
+    <p>أهلاً بك في مكتبة تصفّح</p>
+
+    <audio id="bg-audio" autoplay loop>
+        <source src="videoplayback.MP3" type="audio/mpeg">
+        المتصفح لا يدعم التشغيل التلقائي
+    </audio>
+
+    <button id="mute-btn">🔇 كتم الصوت</button>
+
+    <section class="filters">
+        <label for="category-select">التصنيف:</label>
+        <select id="category-select">
+            <option value="all">كل التصنيفات</option>
+            <option value="crime">جريمة</option>
+            <option value="mystery">غموض</option>
+            <option value="romance">علم النفس</option>
+            <option value="thriller">إثارة</option>
+        </select>
+
+        <label for="author-select">الكاتب:</label>
+        <select id="author-select">
+            <option value="all">كل الكتّاب</option>
+            <option value="agatha">أغاثا كريستي</option>
+            <option value="arthur">آرثر كونان دويل</option>
+        </select>
+    </section>
+
+    <p>لتحميل الكتاب كامل اضغط الزر وادفع</p>
+    <a href="pay_sherlock_fixed.html" target="_blank">
+        <button>ادفع 10 ريال لتحميل الكتاب</button>
+    </a>
+
+    <div class="book" id="flipbook"></div>
+
+    <footer>
+        &copy; 2025 مكتبة تصفّح
+    </footer>
+    <script>
+        $(document).ready(function(){
+            // تحديد عدد الصفحات الإجمالي
+            const totalPages = 20; // غيّر هذا الرقم إلى العدد الفعلي لصفحات كتابك
+
+            // تهيئة مكتبة turn.js
+            $('#flipbook').turn({
+                width: 800,
+                height: 500,
+                autoCenter: true,
+                display: 'double'
+            });
+
+            // وظيفة لإضافة جميع الصفحات
+            function loadBookPages() {
+                const bookPath = "books1/sherlock/شيرلوك-هولمز-دراسة-في-اللون-القرمزي-page-";
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageUrl = `${bookPath}${String(i).padStart(3, '0')}.jpg`;
+                    const pageContent = `<div class="page"><img src="${pageUrl}" alt="صفحة ${i}"></div>`;
+                    $('#flipbook').turn("addPage", $(pageContent), i);
+                }
+            }
+            // تشغيل الوظيفة لتحميل الكتاب
+            loadBookPages();
+
+            // كود تشغيل/إيقاف الصوت
+            const audio = document.getElementById('bg-audio');
+            const btn = document.getElementById('mute-btn');
+
+            document.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play().catch(() => {});
+                }
+            });
+
+            btn.addEventListener('click', () => {
+                audio.muted = !audio.muted;
+                btn.textContent = audio.muted ? '🔊 تشغيل الصوت' : '🔇 كتم الصوت';
+            });
+
+            window.addEventListener("beforeunload", () => {
+                audio.pause();
+            });
+        });
+    </script>
+</body>
+</html>

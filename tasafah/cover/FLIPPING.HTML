@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتاب: قضية ستايلز الغامضة</title>
+    
+    <script src="page-flip.js"></script>
+
+    <style>
+        /* إخفاء شريط التمرير */
+        body {
+            font-family: sans-serif;
+            background-color: #333; /* خلفية أغمق لتبرز الكتاب */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        /* حاوية الكتاب لجعلها تتناسب مع الشاشة */
+        .book-container {
+            width: 95vw;
+            height: 95vh;
+        }
+
+        /* تنسيق الصفحات */
+        .page {
+            background-color: white;
+            border: 1px solid #c9c9c9;
+            overflow: hidden;
+        }
+
+        .page img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* يضمن عرض الصورة بالكامل دون قص */
+        }
+        
+        /* تنسيق خاص للغلاف الأول والأخير */
+        .page--cover {
+            background-color: #f0f0f0;
+            border: 1px solid #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-container" id="myBook">
+        </div>
+
+<script>
+    // --- الإعدادات جاهزة ومضبوطة حسب طلبك ---
+
+    // 1. مسار مجلد الكتاب
+    const imagesPath = 'books1/قضية ستايلز/';
+
+    // 2. اسم الملف الأساسي (الجزء الثابت قبل الرقم)
+    const baseFileName = 'قضية-ستايلز-الغامضة_pages-to-jpg-';
+
+    // 3. امتداد ملفات الصور
+    const fileExtension = '.jpg';
+
+    // 4. العدد الإجمالي للصور (من 1 إلى 288)
+    const totalPages = 288;
+
+    // 5. عدد الخانات في الترقيم (e.g., "001" هو 3 خانات)
+    const padding = 3;
+
+    // -------------------------------------------
+
+    const bookElement = document.getElementById('myBook');
+
+    // حلقة لإنشاء عناصر الصفحات
+    for (let i = 1; i <= totalPages; i++) {
+        const pageDiv = document.createElement('div');
+        pageDiv.classList.add('page');
+        
+        // تمييز الغلاف الأول
+        if (i === 1) {
+            pageDiv.classList.add('page--cover');
+        }
+
+        const img = document.createElement('img');
+        
+        // تحويل الرقم إلى الصيغة المطلوبة (e.g., 1 -> "001", 25 -> "025")
+        const pageNumber = i.toString().padStart(padding, '0');
+        
+        // تجميع مسار الصورة النهائي
+        img.src = `${imagesPath}${baseFileName}${pageNumber}${fileExtension}`;
+        img.alt = `صفحة ${i}`;
+
+        // لتحسين الأداء، يتم تحميل الصور بشكل كسول (lazy loading)
+        img.loading = 'lazy';
+
+        pageDiv.appendChild(img);
+        bookElement.appendChild(pageDiv);
+    }
+    
+    // انتظار تحميل الصفحة بالكامل قبل تشغيل المكتبة
+    window.addEventListener('load', function() {
+        const pageFlip = new St.PageFlip(bookElement, {
+            // أبعاد افتراضية، ستتغير لتناسب الحاوية
+            width: 550, 
+            height: 733,
+
+            // --- إعدادات هامة للتجاوب ---
+            size: "stretch", // لجعل الكتاب يملأ الحاوية
+            minWidth: 315,
+            maxWidth: 1000,
+            minHeight: 420,
+            maxHeight: 1350,
+            // -----------------------------
+
+            maxShadowOpacity: 0.5,
+            showCover: true, // إظهار الغلاف كصفحة أولى منفردة
+            mobileScrollSupport: true // دعم التمرير على الجوال لسهولة الاستخدام
+        });
+
+        // تحميل الصفحات التي تم إنشاؤها
+        pageFlip.loadFromHTML(bookElement.querySelectorAll('.page'));
+    });
+</script>
+
+</body>
+</html>
